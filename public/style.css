@@ -1,0 +1,93 @@
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: #e9eef2;
+  color: #17242e;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 28px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+h1 { font-size: 1.75rem; line-height: 1.2; }
+.intro { margin: 8px 0 24px; color: #4c5d69; }
+
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { display: block; margin-bottom: 6px; font-weight: 600; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #83939e;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1.125rem;
+}
+input::placeholder { color: #75848e; }
+input[aria-invalid="true"] { border-color: #b91c1c; }
+
+button {
+  grid-column: 1 / -1;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #17455c;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #0f3447; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #5aa9cc; outline-offset: 2px; }
+
+.erro { color: #b91c1c; font-size: .875rem; }
+.erro:not(:empty) { margin-top: 6px; }
+
+#resultado { margin-top: 24px; padding-top: 24px; border-top: 1px solid #d5dde2; }
+.resumo { display: flex; align-items: center; gap: 16px; }
+#icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--cor);
+  color: #10191f;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+.valor { color: #4c5d69; }
+.valor strong { color: #17242e; }
+#classificacao { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+
+.escala { position: relative; margin-top: 24px; }
+#barra { display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden; }
+#marcador {
+  position: absolute;
+  top: -5px;
+  width: 6px;
+  height: 22px;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  background: #17242e;
+  transform: translateX(-50%);
+}
+
+.nota { margin-top: 24px; color: #4c5d69; font-size: .875rem; }
+
+/* Largura de cada trecho = tamanho da faixa na escala de 12 a 42 */
+#barra span:nth-child(1) { flex: 6.5; background: #3b82f6; }
+#barra span:nth-child(2) { flex: 6.4; background: #22c55e; }
+#barra span:nth-child(3) { flex: 5.1; background: #f59e0b; }
+#barra span:nth-child(4) { flex: 12; background: #ef4444; }
